@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.Windows;
@@ -30,13 +30,25 @@ namespace Practice6
             next.Click += (_, __) => { tv.NextChannel(); Refresh(); };
             media.MediaFailed += (_, __) => channel.Text = $"Канал {tv.ChannelIndex + 1} · видео недоступно";
 
+            power.Click += (_, __) =>
+            {
+                tv.TogglePower();
+                previous.IsEnabled = next.IsEnabled = tv.IsOn;
+                power.Content = tv.IsOn ? "Выключить" : "Включить";
+                if (tv.IsOn)
+                    Refresh();
+                else
+                {
+                    media.Close();
+                    channel.Text = "Телевизор выключен";
+                }
+            };
 
             Loaded += (_, __) => Refresh();
             Closed += (_, __) => media.Close();
         }
     }
 }
-
 
 
 

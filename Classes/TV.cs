@@ -12,6 +12,8 @@ namespace Practice6
     {
         private readonly Channel[] channels;
         public int ChannelIndex { get; private set; }
+        public bool IsOn { get; private set; } = true;
+        public void TogglePower() => IsOn = !IsOn;
         public Uri Source => channels[ChannelIndex].Source;
 
         public TV(Channel[] channels)
@@ -25,5 +27,4 @@ namespace Practice6
         public void BackChannel() => ChannelIndex = (ChannelIndex + channels.Length - 1) % channels.Length;
     }
 }
-
 
